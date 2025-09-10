@@ -8,11 +8,11 @@ const CombinationPackages = ({ onComboSelect }: CombinationPackagesProps) => {
   return (
     <section className="mb-12">
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="heading-combination-packages">
+        <h2 className="text-3xl font-bold text-primary mb-4" data-testid="heading-combination-packages">
           Combination Packages
         </h2>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          Boost your results and save with our curated treatment combos at The Nova Clinic. Designed to work in synergy,
+          Boost your results and save with our curated treatment combos at MEDX Clinic. Designed to work in synergy,
           these packages offer enhanced benefits at better value.
         </p>
       </div>
@@ -28,7 +28,7 @@ const CombinationPackages = ({ onComboSelect }: CombinationPackagesProps) => {
                 data-testid={`img-combo-${combo.id}`}
               />
               <div>
-                <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-combo-name-${combo.id}`}>
+                <h3 className="text-xl font-semibold text-primary mb-2" data-testid={`text-combo-name-${combo.id}`}>
                   {combo.name}
                 </h3>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -55,7 +55,7 @@ const CombinationPackages = ({ onComboSelect }: CombinationPackagesProps) => {
                       onClick={() => onComboSelect(combination)}
                       data-testid={`button-combo-${combo.id}-${index}`}
                     >
-                      <div className="text-sm text-foreground">
+                      <div className="text-sm text-primary">
                         {main} + <strong>{addition}</strong>
                       </div>
                       <div className="text-xs text-secondary mt-1">Select Combo</div>

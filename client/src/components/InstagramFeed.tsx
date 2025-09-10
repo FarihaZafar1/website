@@ -1,10 +1,24 @@
 import { instagramPosts } from "../data/treatments";
+import { motion } from "framer-motion";
+import { useRef } from "react";
 
 const InstagramFeed = () => {
+  const fadeInUpVariants = {
+    initial: { opacity: 0, y: 50 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  };
+
   return (
-    <section className="mb-12">
+    <motion.section
+      ref={useRef(null)}
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true, amount: 0.5 }}
+      variants={fadeInUpVariants}
+      className="py-16"
+      style={{backgroundColor: "#F5E6D3"}}>
       <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="heading-instagram">
+        <h2 className="text-3xl font-bold text-primary mb-4" data-testid="heading-instagram">
           @thenovaclinic.ae
         </h2>
         <p className="text-lg text-muted-foreground mb-6">
@@ -22,39 +36,31 @@ const InstagramFeed = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {instagramPosts.map((post) => (
-          <div
+          <motion.div
             key={post.id}
+            ref={useRef(null)}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, amount: 0.5 }}
+            variants={fadeInUpVariants}
             className="bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow"
-            data-testid={`card-instagram-post-${post.id}`}
-          >
-            <img
-              src={post.image}
-              alt={`Instagram post ${post.id}`}
-              className="w-full h-48 object-cover"
-              data-testid={`img-instagram-post-${post.id}`}
-            />
-            <div className="p-4">
-              <p className="text-sm text-muted-foreground line-clamp-3" data-testid={`text-instagram-caption-${post.id}`}>
-                {post.caption}
-              </p>
-              <div className="flex items-center justify-between mt-3">
-                <span className="text-xs text-muted-foreground" data-testid={`text-instagram-date-${post.id}`}>
-                  {post.date}
-                </span>
-                <div className="flex space-x-2">
-                  <button className="text-muted-foreground hover:text-red-500 cursor-pointer transition-colors" data-testid={`button-like-${post.id}`}>
-                    <i className="far fa-heart"></i>
-                  </button>
-                  <button className="text-muted-foreground cursor-pointer" data-testid={`button-comment-${post.id}`}>
-                    <i className="far fa-comment"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+            data-testid={`card-instagram-post-${post.id}`}>
+            <a
+              href={post.postUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full h-48 overflow-hidden rounded-t-lg"
+              data-testid={`instagram-post-link-${post.id}`}>
+              <img
+                src={post.coverImage}
+                alt={`Instagram post cover ${post.id}`}
+                className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+          </motion.div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 };
 

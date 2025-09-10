@@ -1,10 +1,11 @@
-import { useState } from "react";
 import Header from "@/components/Header";
 import PackageCard from "@/components/PackageCard";
 import CombinationPackages from "@/components/CombinationPackages";
 import InstagramFeed from "@/components/InstagramFeed";
 import TermsModal from "@/components/TermsModal";
 import { treatments, categories } from "@/data/treatments";
+import { useState } from "react";
+import Hero from "../components/Hero";
 
 const PackagesPage = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -40,22 +41,14 @@ const PackagesPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
+      <Hero
+        title="Treatment Packages"
+        subtitle="Discover our curated treatment packages designed to enhance your natural beauty and wellness journey. Save more with our exclusive package deals."
+        imageUrl="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+        imageAlt="Treatment Packages"
+      />
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Page Header */}
-        <div className="mb-8">
-          <nav className="text-sm text-muted-foreground mb-4" data-testid="breadcrumb">
-            <a href="#" className="hover:text-foreground">Home</a> 
-            <span className="mx-2">/</span> 
-            <span className="text-foreground">Packages</span>
-          </nav>
-          <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="heading-page-title">
-            Treatment Packages
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl">
-            Discover our curated treatment packages designed to enhance your natural beauty and wellness journey. 
-            Save more with our exclusive package deals.
-          </p>
-        </div>
 
         {/* Category Tabs */}
         <div className="mb-8">
@@ -82,7 +75,7 @@ const PackagesPage = () => {
           <div className="inline-block p-6 bg-card rounded-full mb-6">
             <i className="fas fa-leaf text-4xl text-secondary"></i>
           </div>
-          <h2 className="text-2xl font-bold text-foreground mb-4" data-testid="heading-wellness-coming-soon">
+          <h2 className="text-2xl font-bold text-primary mb-4" data-testid="heading-wellness-coming-soon">
             Our Wellness packages are Coming Soon!
           </h2>
           <p className="text-muted-foreground text-lg mb-6">
@@ -125,7 +118,7 @@ const PackagesPage = () => {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/971585857688?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20services."
+        href="https://wa.me/971557115393?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20services."
         className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors z-40"
         data-testid="link-whatsapp-float"
       >

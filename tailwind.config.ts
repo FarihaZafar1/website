@@ -24,6 +24,7 @@ export default {
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
+          dark: "#A0522D",
         },
         secondary: {
           DEFAULT: "var(--secondary)",
@@ -61,6 +62,7 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        "brown-hover": "#8B4513", // Custom brown for hover effect
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

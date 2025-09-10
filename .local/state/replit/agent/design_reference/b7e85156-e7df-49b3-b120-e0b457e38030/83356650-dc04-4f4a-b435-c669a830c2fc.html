@@ -1,0 +1,959 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatment Packages - The Nova Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(205 100% 26%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(45 93% 47%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 94%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(205 100% 26%);
+            --radius: 8px;
+        }
+
+        .dark {
+            --background: hsl(222.2 84% 4.9%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222.2 84% 4.9%);
+            --card-foreground: hsl(210 40% 98%);
+            --primary: hsl(210 40% 98%);
+            --primary-foreground: hsl(222.2 84% 4.9%);
+            --secondary: hsl(217.2 32.6% 17.5%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217.2 32.6% 17.5%);
+            --muted-foreground: hsl(215 20.2% 65.1%);
+            --accent: hsl(217.2 32.6% 17.5%);
+            --accent-foreground: hsl(210 40% 98%);
+            --border: hsl(217.2 32.6% 17.5%);
+            --input: hsl(217.2 32.6% 17.5%);
+            --ring: hsl(212.7 26.8% 83.9%);
+        }
+
+        .package-card {
+            transition: all 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .package-option {
+            transition: all 0.2s ease;
+        }
+
+        .package-option:hover {
+            transform: scale(1.02);
+        }
+
+        .category-tab.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .modal {
+            transition: all 0.3s ease;
+        }
+
+        .modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .mobile-menu.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    <!-- @COMPONENT: Header [navigation with mobile menu] -->
+    <header class="bg-card border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-primary">The Nova Clinic</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Home</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">About Us</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Aesthetics</a>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Wellness</a>
+                    <a href="#" class="text-foreground font-medium">Packages</a>
+                    <div class="relative group">
+                        <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Media</a>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-card rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="#" class="block px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent">Blog</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-accent">Press</a>
+                        </div>
+                    </div>
+                    <a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+                </nav>
+
+                <!-- Social Icons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://wa.me/971585857688" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/thenovaclinic.ae/" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="http://www.youtube.com/@thenovaclinic1916" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/thenovaclinic" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-foreground" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="mobile-menu md:hidden fixed inset-y-0 left-0 z-50 w-64 bg-card shadow-xl" id="mobileMenu">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-xl font-bold text-primary">Menu</h2>
+                    <button id="closeMobileMenu" class="text-foreground">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-4">
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Home</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">About Us</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Aesthetics</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Wellness</a>
+                    <a href="#" class="block text-foreground font-medium">Packages</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Blog</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Press</a>
+                    <a href="#" class="block text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+                </nav>
+                <div class="flex space-x-4 mt-8">
+                    <a href="https://wa.me/971585857688" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="https://www.instagram.com/thenovaclinic.ae/" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="http://www.youtube.com/@thenovaclinic1916" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="https://www.facebook.com/thenovaclinic" class="text-muted-foreground hover:text-primary transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- @COMPONENT: PageHeader [breadcrumb and title] -->
+        <div class="mb-8">
+            <nav class="text-sm text-muted-foreground mb-4">
+                <a href="#" class="hover:text-foreground">Home</a> 
+                <span class="mx-2">/</span> 
+                <span class="text-foreground">Packages</span>
+            </nav>
+            <h1 class="text-4xl font-bold text-foreground mb-4">Treatment Packages</h1>
+            <p class="text-lg text-muted-foreground max-w-3xl">Discover our curated treatment packages designed to enhance your natural beauty and wellness journey. Save more with our exclusive package deals.</p>
+        </div>
+        <!-- @END_COMPONENT: PageHeader -->
+
+        <!-- @COMPONENT: CategoryTabs [treatment category navigation] -->
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all active bg-primary text-primary-foreground" data-category="all">All Treatments</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="glow">Glow</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="enhance">Enhance</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="restore">Restore</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="define">Define</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="revitalize">Revitalize</button>
+                <button class="category-tab px-6 py-3 rounded-full text-sm font-medium transition-all bg-muted text-muted-foreground hover:bg-accent" data-category="regenerate">Regenerate</button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: CategoryTabs -->
+
+        <!-- @COMPONENT: WellnessComingSoon [wellness packages placeholder] -->
+        <div class="mb-12 bg-gradient-to-r from-accent to-muted rounded-lg p-8 text-center">
+            <!-- A modern medical spa waiting room with comfortable seating and calming ambiance -->
+            <div class="inline-block p-6 bg-card rounded-full mb-6">
+                <i class="fas fa-leaf text-4xl text-secondary"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-foreground mb-4">Our Wellness packages are Coming Soon!</h2>
+            <p class="text-muted-foreground text-lg mb-6">They're on the way, designed to refresh, rejuvenate, and elevate your well-being. Stay tuned!</p>
+            <button class="bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium hover:bg-primary/90 transition-colors">
+                Notify Me
+            </button>
+        </div>
+        <!-- @END_COMPONENT: WellnessComingSoon -->
+
+        <!-- @COMPONENT: TreatmentPackages [main package grid] -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" id="treatmentGrid">
+            <!-- @MAP: treatments.map(treatment => ( -->
+            
+            <!-- Hydrafacial Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="glow">
+                <!-- Modern hydrafacial treatment being performed in a luxury medical spa -->
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Hydrafacial treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">Hydrafacial</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Glow</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="hydrafacial" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="hydrafacial" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('hydrafacial')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aquagold Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="glow">
+                <!-- Professional aesthetic treatment with gold micro-needling device in modern clinic -->
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Aquagold treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">Aquagold</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Glow</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="aquagold" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="aquagold" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('aquagold')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stem Cell Infusion Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="regenerate">
+                <!-- Advanced stem cell therapy treatment in modern aesthetic clinic -->
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Stem Cell Infusion treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">StemCell Infusion</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Regenerate</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="stemcell" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="stemcell" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('stemcell')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Morpheus 8 Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="restore">
+                <!-- Morpheus 8 microneedling device treatment in professional medical spa -->
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Morpheus 8 treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">Morpheus 8</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Restore</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="morpheus8" data-package="2">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 2</div>
+                                    <div class="text-sm text-secondary font-semibold">10% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="morpheus8" data-package="4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 4</div>
+                                    <div class="text-sm text-secondary font-semibold">20% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('morpheus8')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- BBL Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="enhance">
+                <!-- Broad Band Light laser treatment session in clean medical environment -->
+                <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="BBL laser treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">BBL</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Enhance</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="bbl" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="bbl" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('bbl')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- HIFU Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="define">
+                <!-- HIFU ultrasound treatment device being used for skin tightening -->
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="HIFU treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">HIFU</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Define</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="hifu" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="hifu" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('hifu')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRP/PRF Face Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="regenerate">
+                <!-- PRP facial treatment with blood plasma therapy in medical spa setting -->
+                <img src="https://images.unsplash.com/photo-1616391182219-e080b4d1043a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="PRP face treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">PRP/PRF Face</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Regenerate</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="prpface" data-package="2">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 2</div>
+                                    <div class="text-sm text-secondary font-semibold">vial (10%) Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="prpface" data-package="4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 4</div>
+                                    <div class="text-sm text-secondary font-semibold">vial (20%) Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('prpface')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profhilo Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="enhance">
+                <!-- Profhilo hyaluronic acid injection treatment in luxury clinic -->
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Profhilo treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">Profhilo</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Enhance</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="profhilo" data-package="2">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 2</div>
+                                    <div class="text-sm text-secondary font-semibold">vial (10%) Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="profhilo" data-package="4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 4</div>
+                                    <div class="text-sm text-secondary font-semibold">vial (20%) Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('profhilo')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRP/PRF Hair Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="revitalize">
+                <!-- PRP hair restoration treatment being administered by medical professional -->
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="PRP hair treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">PRP/PRF Hair</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Revitalize</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="prphair" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="prphair" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('prphair')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exosomes Package -->
+            <div class="package-card bg-card rounded-lg overflow-hidden border border-border" data-category="regenerate">
+                <!-- Advanced exosome therapy treatment in modern aesthetic clinic -->
+                <img src="https://pixabay.com/get/g269a9e7b919db68675307155f6c69180b696c38cf223cd9703974046e6e125e57c44df60cfedb9b50c29dcddffa26d34217149cc36b669816bc68ee5d2ec1cf2_1280.jpg" alt="Exosomes treatment" class="w-full h-48 object-cover" />
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-foreground">Exosomes (AnteAge/ASCE)</h3>
+                        <span class="bg-accent text-accent-foreground px-3 py-1 rounded-full text-sm font-medium">Regenerate</span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="exosomes" data-package="3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 3</div>
+                                    <div class="text-sm text-secondary font-semibold">15% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="package-option bg-muted rounded-lg p-4 cursor-pointer hover:bg-accent transition-colors" data-treatment="exosomes" data-package="6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium text-foreground">Pack of 6</div>
+                                    <div class="text-sm text-secondary font-semibold">25% Off</div>
+                                </div>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors" onclick="showTerms('exosomes')">
+                        <i class="fas fa-info-circle mr-1"></i> Terms & Conditions
+                    </button>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+        <!-- @END_COMPONENT: TreatmentPackages -->
+
+        <!-- @COMPONENT: CombinationPackages [curated treatment combos] -->
+        <section class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-foreground mb-4">Combination Packages</h2>
+                <p class="text-lg text-muted-foreground max-w-3xl mx-auto">Boost your results and save with our curated treatment combos at The Nova Clinic. Designed to work in synergy, these packages offer enhanced benefits at better value.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Hydrafacial Combinations -->
+                <div class="bg-card rounded-lg border border-border overflow-hidden">
+                    <div class="p-6 border-b border-border">
+                        <!-- Hydrafacial treatment close-up showing equipment and process -->
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Hydrafacial" class="w-16 h-16 rounded-lg object-cover float-left mr-4 mb-2" />
+                        <div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Hydrafacial</h3>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Glow</span>
+                                <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Enhance</span>
+                                <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Define</span>
+                                <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Rejuvenate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- @MAP: hydrafacialCombos.map(combo => ( -->
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground">Hydrafacial + <strong>Mesotherapy</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground">Hydrafacial + <strong>PCA</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground">Hydrafacial + <strong>Exosomes</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground">Hydrafacial + <strong>BBL Forever Clear</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BBL Combinations -->
+                <div class="bg-card rounded-lg border border-border overflow-hidden">
+                    <div class="p-6 border-b border-border">
+                        <!-- BBL laser treatment equipment in professional medical setting -->
+                        <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="BBL treatment" class="w-16 h-16 rounded-lg object-cover float-left mr-4 mb-2" />
+                        <div>
+                            <h3 class="text-xl font-semibold text-foreground mb-2">Broad Band Laser (BBL)</h3>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-accent text-accent-foreground px-2 py-1 rounded text-xs">Enhance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground"><strong>BBL Joule + Moxi</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground"><strong>BBL Forever Young + Hydrafacial</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                            <button class="text-left p-3 rounded-lg border border-border hover:bg-accent transition-colors">
+                                <div class="text-sm text-foreground"><strong>BBL Hero + Hydrafacial</strong></div>
+                                <div class="text-xs text-secondary mt-1">Select Combo</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: CombinationPackages -->
+
+        <!-- @COMPONENT: InstagramFeed [social proof section] -->
+        <section class="mb-12">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-foreground mb-4">@thenovaclinic.ae</h2>
+                <p class="text-lg text-muted-foreground mb-6">Follow us on Instagram to stay up to date and see the latest treatments.</p>
+                <a href="https://www.instagram.com/thenovaclinic.ae/" class="inline-flex items-center bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-full font-medium hover:from-pink-600 hover:to-purple-700 transition-all">
+                    <i class="fab fa-instagram mr-2"></i>
+                    Follow on Instagram
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- @MAP: instagramPosts.map(post => ( -->
+                <!-- Sculpt, tighten, and glow — the Forma way treatment session -->
+                <div class="bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Forma treatment session" class="w-full h-48 object-cover" />
+                    <div class="p-4">
+                        <p class="text-sm text-muted-foreground line-clamp-3">Sculpt, tighten, and glow — the Forma way. Our skilled therapist performs our signature Glow Forma facial...</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-xs text-muted-foreground">2 days ago</span>
+                            <div class="flex space-x-2">
+                                <i class="far fa-heart text-muted-foreground hover:text-red-500 cursor-pointer"></i>
+                                <i class="far fa-comment text-muted-foreground cursor-pointer"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summer skin HydraFacial treatment session -->
+                <div class="bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="HydraFacial summer treatment" class="w-full h-48 object-cover" />
+                    <div class="p-4">
+                        <p class="text-sm text-muted-foreground line-clamp-3">Summer skin is calling for a HydraFacial! With the heat, AC dryness, sweat, makeup buildup...</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-xs text-muted-foreground">5 days ago</span>
+                            <div class="flex space-x-2">
+                                <i class="far fa-heart text-muted-foreground hover:text-red-500 cursor-pointer"></i>
+                                <i class="far fa-comment text-muted-foreground cursor-pointer"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRF hair treatment demonstration with medical professional -->
+                <div class="bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="PRF hair treatment demonstration" class="w-full h-48 object-cover" />
+                    <div class="p-4">
+                        <p class="text-sm text-muted-foreground line-clamp-3">Curious how PRF hair treatments actually work? Watch as our patient experiences this non-surgical...</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-xs text-muted-foreground">1 week ago</span>
+                            <div class="flex space-x-2">
+                                <i class="far fa-heart text-muted-foreground hover:text-red-500 cursor-pointer"></i>
+                                <i class="far fa-comment text-muted-foreground cursor-pointer"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep cleansing facial treatment results and process -->
+                <div class="bg-card rounded-lg overflow-hidden border border-border hover:shadow-lg transition-shadow">
+                    <img src="https://images.unsplash.com/photo-1616391182219-e080b4d1043a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Deep cleansing facial results" class="w-full h-48 object-cover" />
+                    <div class="p-4">
+                        <p class="text-sm text-muted-foreground line-clamp-3">Refresh, renew, and reveal your best skin yet! Our Deep Cleansing Facial combines gentle exfoliation...</p>
+                        <div class="flex items-center justify-between mt-3">
+                            <span class="text-xs text-muted-foreground">1 week ago</span>
+                            <div class="flex space-x-2">
+                                <i class="far fa-heart text-muted-foreground hover:text-red-500 cursor-pointer"></i>
+                                <i class="far fa-comment text-muted-foreground cursor-pointer"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </section>
+        <!-- @END_COMPONENT: InstagramFeed -->
+    </main>
+
+    <!-- @COMPONENT: TermsModal [terms and conditions popup] -->
+    <div id="termsModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-card rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-foreground">Terms & Conditions</h3>
+                <button onclick="hideTerms()" class="text-muted-foreground hover:text-foreground">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-muted-foreground">
+                <p>• This package is valid for a duration of 8 months from the purchase date</p>
+                <p>• This package is non-transferrable & non-refundable</p>
+            </div>
+            <div class="flex justify-end mt-6">
+                <button onclick="hideTerms()" class="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                    Understood
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TermsModal -->
+
+    <!-- @COMPONENT: WhatsAppFloat [floating WhatsApp button] -->
+    <a href="https://wa.me/971585857688?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20services." 
+       class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors z-40">
+        <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+    <!-- @END_COMPONENT: WhatsAppFloat -->
+
+    <script>
+        // Mobile menu functionality
+        (function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+            });
+
+            closeMobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        })();
+
+        // Category filtering functionality
+        (function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const packageCards = document.querySelectorAll('.package-card');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active tab
+                    categoryTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                        t.classList.add('bg-muted', 'text-muted-foreground');
+                    });
+                    this.classList.add('active', 'bg-primary', 'text-primary-foreground');
+                    this.classList.remove('bg-muted', 'text-muted-foreground');
+                    
+                    // Filter packages
+                    packageCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeIn 0.3s ease';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        })();
+
+        // Package selection functionality
+        (function() {
+            const packageOptions = document.querySelectorAll('.package-option');
+            
+            packageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const treatment = this.getAttribute('data-treatment');
+                    const packageType = this.getAttribute('data-package');
+                    
+                    // TODO: Implement package selection logic and booking system
+                    alert(`Selected: ${treatment} - Pack of ${packageType}`);
+                });
+            });
+        })();
+
+        // Terms modal functionality
+        function showTerms(treatment) {
+            const modal = document.getElementById('termsModal');
+            modal.classList.remove('hidden');
+        }
+
+        function hideTerms() {
+            const modal = document.getElementById('termsModal');
+            modal.classList.add('hidden');
+        }
+
+        // Add CSS animation for fade in
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Package interaction analytics
+        (function() {
+            const treatmentCards = document.querySelectorAll('.package-card');
+            
+            treatmentCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    // TODO: Track treatment card hover events for analytics
+                });
+                
+                card.addEventListener('click', function() {
+                    // TODO: Track treatment card clicks for conversion tracking
+                });
+            });
+        })();
+
+        // Smooth scroll for any anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

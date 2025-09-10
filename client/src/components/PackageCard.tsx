@@ -21,7 +21,7 @@ const PackageCard = ({ treatment, onPackageSelect, onShowTerms }: PackageCardPro
       />
       <div className="p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-semibold text-foreground" data-testid={`text-treatment-name-${treatment.id}`}>
+          <h3 className="text-xl font-semibold text-primary" data-testid={`text-treatment-name-${treatment.id}`}>
             {treatment.name}
           </h3>
           <span 
@@ -42,7 +42,7 @@ const PackageCard = ({ treatment, onPackageSelect, onShowTerms }: PackageCardPro
             >
               <div className="flex justify-between items-center">
                 <div>
-                  <div className="font-medium text-foreground">{pkg.label}</div>
+                  <div className="font-medium text-primary">{pkg.label}</div>
                   <div className="text-sm text-secondary font-semibold">{pkg.discount}</div>
                 </div>
                 <i className="fas fa-chevron-right text-muted-foreground"></i>
@@ -52,7 +52,7 @@ const PackageCard = ({ treatment, onPackageSelect, onShowTerms }: PackageCardPro
         </div>
         
         <button
-          className="w-full mt-4 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="w-full mt-4 text-sm text-muted-foreground hover:text-primary transition-colors"
           onClick={() => onShowTerms(treatment.id)}
           data-testid={`button-terms-${treatment.id}`}
         >

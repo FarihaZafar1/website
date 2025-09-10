@@ -12,7 +12,7 @@ export interface PressArticle {
 export const pressArticles: PressArticle[] = [
   {
     id: "vogue-pampering-places",
-    title: "One of Dubai's premier spots for all things aesthetics, Nova Clinic has long been established in Jumeirah.",
+    title: "One of Dubai's premier spots for all things aesthetics, MEDX Clinic has long been established in Jumeirah.",
     publication: "Vogue",
     excerpt: "8 pampering places to get a facial in Dubai",
     image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
@@ -24,7 +24,7 @@ export const pressArticles: PressArticle[] = [
     id: "harpers-bazaar-facials",
     title: "13 Of The Best Facials In Dubai",
     publication: "Harper's Bazaar Arabia",
-    excerpt: "Discover the best facial treatments available in Dubai, including Nova Clinic's signature treatments.",
+    excerpt: "Discover the best facial treatments available in Dubai, including MEDX Clinic's signature treatments.",
     image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
     publicationLogo: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100",
     date: "2025",
@@ -44,7 +44,7 @@ export const pressArticles: PressArticle[] = [
     id: "emirates-woman-skincare-first",
     title: "This Dubai-based aesthetic expert discusses a skincare first approach",
     publication: "Emirates Woman",
-    excerpt: "Learn about the importance of prioritizing skincare in your aesthetic journey from Nova Clinic experts.",
+    excerpt: "Learn about the importance of prioritizing skincare in your aesthetic journey from MEDX Clinic experts.",
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
     publicationLogo: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100",
     date: "2025",

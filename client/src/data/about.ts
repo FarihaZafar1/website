@@ -19,164 +19,93 @@ export interface Founder {
 export const founders: Founder[] = [
   {
     id: "dr-jaffer-khan",
-    name: "Dr. Jaffer Khan",
-    title: "Co-founder & Specialist Plastic Surgeon",
-    description: "Dr. Jaffer Khan is a Co-Founder of The Nova Clinic, a premier aesthetic clinic in Dubai. Bringing over 20 years of expertise in plastic surgery. With unmatched knowledge and a commitment to excellence, Dr. Khan has played a pivotal role in guiding the clinic's growth and success over the past decade. His extensive experience in the field allows him to provide exceptional care and innovative treatments, ensuring every patient receives the highest standard of service.",
+    name: "Dr.Shahin Mohammad Shedigi",
+    title: "Clinic Director  &  Senior Plastic Surgeon ",
+    description: "Dr. Jaffer Khan is a Co-Founder of MEDX Clinic, a premier aesthetic clinic in Dubai. Bringing over 20 years of expertise in plastic surgery. With unmatched knowledge and a commitment to excellence, Dr. Khan has played a pivotal role in guiding the clinic's growth and success over the past decade. His extensive experience in the field allows him to provide exceptional care and innovative treatments, ensuring every patient receives the highest standard of service.",
     image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=600",
     backgroundImage: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
   },
   {
     id: "ata-shobeiry",
-    name: "Ata Shobeiry",
-    title: "Co-founder",
-    description: "Ata Shobeiry is a Co-Founder of Nova Clinic, bringing over 30 years of leadership and business expertise. With a clear vision and a passion for innovation, Ata has played a pivotal role in shaping the clinic's strategic direction and operational success. His strong partnership with Dr. Jaffer Khan has guided Nova Clinic's evolution into a leading name in aesthetics. By combining insight, experience, and dedication, Ata ensures the clinic continues to deliver the highest standard of service.",
+    name: "Dr.Ahmed Tavassoli Ashrafi",
+    title: "Plastic Surgeon",
+    description: "Ata Shobeiry is a Co-Founder of MEDX Clinic, bringing over 30 years of leadership and business expertise. With a clear vision and a passion for innovation, Ata has played a pivotal role in shaping the clinic's strategic direction and operational success. His strong partnership with Dr. Jaffer Khan has guided MEDX Clinic's evolution into a leading name in aesthetics. By combining insight, experience, and dedication, Ata ensures the clinic continues to deliver the highest standard of service.",
     image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=600",
     backgroundImage: "https://images.unsplash.com/photo-1554774853-b415df9eeb92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
   }
 ];
 
 export const teamMembers: TeamMember[] = [
-  // Doctors
   {
-    id: "dr-jaffer-khan",
-    name: "Dr. Jaffer Khan",
-    title: "Specialist Plastic Surgeon",
+    id: "dr-shahin-mohammad-shedigi",
+    name: "Dr.Shahin Mohammad Shedigi",
+    title: "Clinic Director & Senior Plastic Surgeon",
     image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "With over 20 years of expertise in plastic surgery, Dr. Shahin brings unmatched knowledge and commitment to excellence. He has played a pivotal role in guiding the clinic's growth and success."
   },
   {
-    id: "dr-timm-wolter",
-    name: "Dr. Timm Wolter",
-    title: "Consultant Plastic Surgeon",
+    id: "dr-ahmed-tavassoli-ashrafi",
+    name: "Dr.Ahmed Tavassoli Ashrafi",
+    title: "Plastic Surgeon",
     image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Specialized in advanced reconstructive and aesthetic plastic surgery techniques. Dr. Ahmed combines artistic vision with surgical precision to deliver exceptional results."
   },
   {
-    id: "dr-saima-anwar",
-    name: "Dr. Saima Anwar",
-    title: "General Practitioner",
+    id: "dr-ahmed-jawad",
+    name: "Dr.Ahmed Jawad",
+    title: "General Physician ( Aesthetic)",
     image: "https://images.unsplash.com/photo-1594824609263-cfd117f7b28c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Expert in non-surgical aesthetic treatments and wellness medicine. Dr. Ahmed focuses on natural enhancement techniques and patient safety protocols."
   },
   {
-    id: "dr-maria-chamurlieva",
-    name: "Dr. Maria Chamurlieva",
-    title: "DHA Dermatology Specialist",
+    id: "dr-parniyan",
+    name: "Dr.Parniyan",
+    title: "General Physician ( Aesthetic )",
     image: "https://images.unsplash.com/photo-1559757141-d8fb0b846977?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Specializes in dermal fillers, anti-aging treatments, and skin rejuvenation procedures. Dr. Parniyan is known for her gentle approach and natural-looking results."
   },
   {
-    id: "dr-raqiba",
-    name: "Dr. Raqiba",
-    title: "General Practitioner",
+    id: "dr-amir-mohammad-sadra",
+    name: "Dr.Amir Mohammad Sadra",
+    title: "General Physician ( Aesthetic )",
     image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Focuses on comprehensive aesthetic medicine and wellness treatments. Dr. Amir combines medical expertise with personalized patient care for optimal outcomes."
   },
   {
-    id: "dr-tara-hedayati",
-    name: "Dr. Tara Hedayati",
-    title: "General Practitioner",
+    id: "ms-nisha-shah",
+    name: "Ms. Nisha Shah",
+    title: "Registered Nurse",
     image: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Experienced registered nurse with specialized training in aesthetic procedures and patient care. Nisha ensures comfort and safety throughout all treatments."
   },
   {
-    id: "dr-melissa-mckay",
-    name: "Dr. Melissa McKay",
-    title: "General Practitioner",
+    id: "ms-sarah",
+    name: "Ms.Sarah",
+    title: "Beauty Therapist",
     image: "https://images.unsplash.com/photo-1559757141-69dfb8bb77b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "therapist",
+    description: "Certified beauty therapist specializing in advanced skincare treatments and facial rejuvenation. Sarah brings years of experience in aesthetic therapy."
   },
   {
-    id: "dr-ruhi-cakir",
-    name: "Dr. Ruhi Cakir",
-    title: "General Practitioner",
+    id: "ms-reha",
+    name: "Ms.Reha",
+    title: "Admin Incharge",
     image: "https://images.unsplash.com/photo-1559757141-bc34ffed5b5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
+    category: "doctor",
+    description: "Manages clinic operations and ensures seamless patient experience. Reha coordinates appointments and maintains the highest standards of service excellence."
   },
   {
-    id: "dr-deepak-bhatia",
-    name: "Dr. Deepak Bhatia",
-    title: "Specialist Orthopedic Surgeon",
+    id: "mr-r-joan",
+    name: "Mr.R.Joan",
+    title: "Clinic Manager",
     image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
-  },
-  {
-    id: "zeina-soudeidan",
-    name: "Zeina Soudeidan",
-    title: "Dietician",
-    image: "https://images.unsplash.com/photo-1559757143-96a9a4c0e6d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
-  },
-  {
-    id: "dr-stefan-penny",
-    name: "Dr. Stefan Penny",
-    title: "Chiropractor",
-    image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
-  },
-  {
-    id: "julia-tarabay",
-    name: "Julia Tarabay",
-    title: "Physiotherapist",
-    image: "https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "doctor"
-  },
-
-  // Beauty Therapists
-  {
-    id: "jessica-lisnyj",
-    name: "Jessica Lisnyj",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b3c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "onuma-saput",
-    name: "Onuma Saput",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1554727242-741c14fa561c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "jodie",
-    name: "Jodie",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "christine",
-    name: "Christine",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b3c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "ana-maria-moraru",
-    name: "Ana-Maria Moraru",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1491349174775-aaafddd81942?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "nataliia-kobzar",
-    name: "Nataliia Kobzar",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "gaelle-antz",
-    name: "Gaëlle Antz",
-    title: "Beauty Therapist",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
-  },
-  {
-    id: "lana-tarek",
-    name: "Lana Tarek",
-    title: "Brow Specialist",
-    image: "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500",
-    category: "therapist"
+    category: "doctor",
+    description: "Oversees daily clinic operations and staff coordination. Joan ensures that every patient receives personalized attention and exceptional care throughout their journey."
   }
 ];

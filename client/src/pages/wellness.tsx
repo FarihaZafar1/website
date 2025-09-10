@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Hero from "../components/Hero";
 import Header from "../components/Header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -23,28 +24,18 @@ const WellnessPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      {/* Page Header */}
-      <section className="py-12 bg-gradient-to-br from-green-50 to-blue-50 dark:from-green-950/30 dark:to-blue-950/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="text-sm text-muted-foreground mb-4" data-testid="breadcrumb">
-            <a href="/" className="hover:text-foreground">Home</a> 
-            <span className="mx-2">/</span> 
-            <span className="text-foreground">Wellness Treatments</span>
-          </nav>
-          <h1 className="text-4xl font-bold text-foreground mb-4" data-testid="heading-page-title">
-            Wellness Treatments
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-4xl">
-            Restore balance and vitality with wellness treatments that nourish the body from within. From skin-boosting therapies to holistic rejuvenation, experience treatments designed to promote overall health, relaxation, and long-term well-being.
-          </p>
-        </div>
-      </section>
+      <Hero
+        title="Wellness & Regenerative Medicine"
+        subtitle="Discover a holistic approach to health and well-being with our advanced regenerative treatments."
+        imageUrl="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+        imageAlt="Serene wellness spa environment with natural elements"
+      />
 
       {/* Featured Treatments */}
       <section className="py-16 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="heading-featured">
+            <h2 className="text-3xl font-bold text-primary mb-4" data-testid="heading-featured">
               Featured Wellness Treatments
             </h2>
             <p className="text-lg text-muted-foreground">
@@ -72,7 +63,7 @@ const WellnessPage = () => {
                   </Badge>
                 </div>
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-featured-name-${treatment.id}`}>
+                  <h3 className="text-xl font-semibold text-primary mb-2" data-testid={`text-featured-name-${treatment.id}`}>
                     {treatment.name}
                   </h3>
                   <Button variant="outline" size="sm" data-testid={`button-learn-more-${treatment.id}`}>
@@ -111,7 +102,7 @@ const WellnessPage = () => {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-foreground mb-2" data-testid="heading-treatments">
+            <h2 className="text-3xl font-bold text-primary mb-2" data-testid="heading-treatments">
               {activeCategory === "all" ? "All Wellness Treatments" : wellnessCategories.find(cat => cat.id === activeCategory)?.name}
             </h2>
             <p className="text-muted-foreground">
@@ -144,7 +135,7 @@ const WellnessPage = () => {
                   )}
                 </div>
                 <CardContent className="p-4">
-                  <h3 className="text-lg font-semibold text-foreground mb-2 line-clamp-2" data-testid={`text-treatment-name-${treatment.id}`}>
+                  <h3 className="text-lg font-semibold text-primary mb-2 line-clamp-2" data-testid={`text-treatment-name-${treatment.id}`}>
                     {treatment.name}
                   </h3>
                   <p className="text-sm text-muted-foreground capitalize mb-3" data-testid={`text-treatment-category-${treatment.id}`}>
@@ -171,7 +162,7 @@ const WellnessPage = () => {
       {/* Call to Action */}
       <section className="py-16 bg-gradient-to-br from-green-50 to-blue-50 dark:from-green-950/30 dark:to-blue-950/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-foreground mb-4" data-testid="heading-cta">
+          <h2 className="text-3xl font-bold text-primary mb-4" data-testid="heading-cta">
             Start Your Wellness Journey Today
           </h2>
           <p className="text-lg text-muted-foreground mb-8">
@@ -190,7 +181,7 @@ const WellnessPage = () => {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/971585857688?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20wellness%20treatments."
+        href="https://wa.me/971557115393?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20wellness%20treatments."
         className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors z-40"
         data-testid="link-whatsapp-float"
       >

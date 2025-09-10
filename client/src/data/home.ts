@@ -30,6 +30,15 @@ export interface PressLogo {
   image: string;
 }
 
+export interface BlogPost {
+  id: number;
+  title: string;
+  excerpt: string;
+  image: string;
+  date: string;
+  slug: string;
+}
+
 export const doctors: Doctor[] = [
   {
     id: "dr-timm-wolter",
@@ -93,20 +102,26 @@ export const clinics: Clinic[] = [
 export const testimonials: Testimonial[] = [
   {
     id: 1,
+    name: "Kashan baba",
+    content: "I recently had my brows shaped by Lana Tarek, a well known brow aesthetician. I am so impressed by her work. She is very meticulous in what she does, she will analyse your face and create a shape which will suit you best. My mother also does microblading there and the results are amazing. She creates really natural, beautiful brows. I highly recommend her!",
+    rating: 5
+  },
+  {
+    id: 2,
     name: "Fatma Hassan",
-    content: "I've been coming to The Nova Clinic Al Wasl Branch for laser hair removal and really happy with the results I'm getting. Shoutout to Dr. Saima, she's so sweet, very detailed and professional when it comes to explaining the procedures and whats best for me, and a shoutout to her nurse Rachel too.",
+    content: "I've been coming to MEDX Clinic Al Wasl Branch for laser hair removal and really happy with the results I'm getting. Shoutout to Dr. Saima, she's so sweet, very detailed and professional when it comes to explaining the procedures and whats best for me, and a shoutout to her nurse Rachel too.",
     rating: 5
   },
   {
     id: 2,
     name: "Lisa Hamilton",
-    content: "It is always lovely to visit The Nova clinic on Al Wasl rd. the staff are all super nice and helpful. Jessica did my facial today. She is very professional and walked me through what would happen and how long it would last. Over all a great experience and I would definitely recommend Jessica and the Nova Clinic.",
+    content: "It is always lovely to visit MEDX clinic on Al Wasl rd. the staff are all super nice and helpful. Jessica did my facial today. She is very professional and walked me through what would happen and how long it would last. Over all a great experience and I would definitely recommend Jessica and MEDX Clinic.",
     rating: 5
   },
   {
     id: 3,
     name: "Diana Gorbacheva",
-    content: "It was my first time at the Nova clinic and I was pleasantly impressed. A very beautiful, spacious and clean place with excellent service and professional specialists. I came for a procedure with cosmetologist Natalya and she selected a treatment for me based on my skin type and according to my recommendations.",
+    content: "It was my first time at MEDX clinic and I was pleasantly impressed. A very beautiful, spacious and clean place with excellent service and professional specialists. I came for a procedure with cosmetologist Natalya and she selected a treatment for me based on my skin type and according to my recommendations.",
     rating: 5
   },
   {
@@ -146,5 +161,24 @@ export const membershipTiers = [
     name: "Platinum Membership",
     description: "Premium benefits and exclusive access.",
     features: ["Premium discounts", "VIP treatment", "Exclusive consultations", "Personal concierge"]
+  }
+];
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: 1,
+    title: "Face Contouring Treatments in Dubai",
+    excerpt: "Discover the latest face contouring techniques and treatments available at MEDX Clinic Dubai.",
+    image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    date: "AUGUST 27, 2025",
+    slug: "face-contouring-treatments-dubai"
+  },
+  {
+    id: 2,
+    title: "The Real Summer Body Guide for Dubai People Who Know What Works",
+    excerpt: "Your complete guide to achieving your summer body goals with proven treatments and techniques.",
+    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    date: "JULY 2, 2025",
+    slug: "summer-body-guide-dubai"
   }
 ];

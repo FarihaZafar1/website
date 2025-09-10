@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { blogPosts, blogCategories } from "../data/blog";
+import Hero from "../components/Hero";
 
 const BlogPage = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -24,25 +25,18 @@ const BlogPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      {/* Page Header */}
-      <section className="py-12 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="text-sm text-muted-foreground mb-4" data-testid="breadcrumb">
-            <a href="/" className="hover:text-foreground">Home</a> 
-            <span className="mx-2">/</span> 
-            <span className="text-foreground">Blog</span>
-          </nav>
-          <h1 className="text-4xl font-bold text-foreground" data-testid="heading-page-title">
-            Blog
-          </h1>
-        </div>
-      </section>
+      <Hero
+        title="Our Blog"
+        subtitle="Stay up-to-date with the latest news, insights, and trends in aesthetic medicine and wellness."
+        imageUrl="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+        imageAlt="Blog"
+      />
 
       {/* Featured Posts */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-8" data-testid="heading-featured">
+            <h2 className="text-3xl font-bold text-primary mb-8" data-testid="heading-featured">
               Featured
             </h2>
             
@@ -73,7 +67,7 @@ const BlogPage = () => {
                     <div className="flex items-center text-sm text-muted-foreground">
                       <span data-testid={`text-featured-date-${post.id}`}>{post.date}</span>
                     </div>
-                    <h3 className={`font-semibold text-foreground line-clamp-3 ${
+                    <h3 className={`font-semibold text-primary line-clamp-3 ${
                       index === 0 ? 'text-2xl' : 'text-lg'
                     }`} data-testid={`text-featured-title-${post.id}`}>
                       {post.title}
@@ -143,7 +137,7 @@ const BlogPage = () => {
                     <span className="mx-2">•</span>
                     <span className="capitalize" data-testid={`text-blog-category-${post.id}`}>{post.category}</span>
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-2" data-testid={`text-blog-title-${post.id}`}>
+                  <h3 className="text-lg font-semibold text-primary mb-3 line-clamp-2" data-testid={`text-blog-title-${post.id}`}>
                     {post.title}
                   </h3>
                   <p className="text-muted-foreground text-sm line-clamp-3 mb-4" data-testid={`text-blog-excerpt-${post.id}`}>
@@ -179,7 +173,7 @@ const BlogPage = () => {
 
       {/* WhatsApp Floating Button */}
       <a
-        href="https://wa.me/971585857688?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20services."
+        href="https://wa.me/971557115393?text=Hi!%20I%27d%20like%20to%20know%20more%20about%20your%20services."
         className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors z-40"
         data-testid="link-whatsapp-float"
       >

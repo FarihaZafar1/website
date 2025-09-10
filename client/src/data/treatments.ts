@@ -118,7 +118,7 @@ export const treatments: Treatment[] = [
     image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
     packages: [
       { count: 2, discount: "vial (10%) Off", label: "Pack of 2" },
-      { count: 4, discount: "vial (20%) Off", label: "Pack of 4" }
+      { count: 4, discount: "20% Off", label: "Pack of 4" }
     ]
   },
   {
@@ -128,7 +128,7 @@ export const treatments: Treatment[] = [
     image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300",
     packages: [
       { count: 2, discount: "vial (10%) Off", label: "Pack of 2" },
-      { count: 4, discount: "vial (20%) Off", label: "Pack of 4" }
+      { count: 4, discount: "20% Off", label: "Pack of 4" }
     ]
   },
   {
@@ -236,34 +236,23 @@ export const combinationPackages = [
 export const instagramPosts = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300",
-    caption: "Sculpt, tighten, and glow — the Forma way. Our skilled therapist performs our signature Glow Forma facial...",
-    date: "2 days ago",
-    likes: 156,
-    comments: 23
+    coverImage: "https://picsum.photos/400/300?random=1",
+    postUrl: "https://www.instagram.com/thenovaclinic.ae/"
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300",
-    caption: "Summer skin is calling for a HydraFacial! With the heat, AC dryness, sweat, makeup buildup...",
-    date: "5 days ago",
-    likes: 203,
-    comments: 45
+    coverImage: "https://picsum.photos/400/300?random=2",
+    postUrl: "https://www.instagram.com/thenovaclinic.ae/"
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300",
-    caption: "Curious how PRF hair treatments actually work? Watch as our patient experiences this non-surgical...",
-    date: "1 week ago",
-    likes: 187,
-    comments: 34
+    coverImage: "https://picsum.photos/400/300?random=3",
+    postUrl: "https://www.instagram.com/thenovaclinic.ae/"
   },
+  
   {
-    id: 4,
-    image: "https://images.unsplash.com/photo-1616391182219-e080b4d1043a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300",
-    caption: "Refresh, renew, and reveal your best skin yet! Our Deep Cleansing Facial combines gentle exfoliation...",
-    date: "1 week ago",
-    likes: 142,
-    comments: 19
+    id: 5,
+    coverImage: "https://picsum.photos/400/300?random=5",
+    postUrl: "https://www.instagram.com/thenovaclinic.ae/"
   }
 ];

@@ -11,12 +11,12 @@ const TermsModal = ({ isOpen, onClose, treatmentName }: TermsModalProps) => {
     <div className="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50" data-testid="modal-terms">
       <div className="bg-card rounded-lg max-w-md w-full p-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-foreground" data-testid="heading-terms">
+          <h3 className="text-lg font-semibold text-primary" data-testid="heading-terms">
             Terms & Conditions
           </h3>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground"
+            className="text-muted-foreground hover:text-primary"
             data-testid="button-close-terms"
           >
             <i className="fas fa-times"></i>
